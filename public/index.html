@@ -23,8 +23,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-
 .brand small{display:block;color:var(--muted);letter-spacing:.2em;font-weight:700}
 .brand strong{font-size:24px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
-nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav .nav-link{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+nav .nav-link.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 main{padding:28px 0 42px}
 .grid-hero,.grid-3,.grid-2,.asset-grid{display:grid;gap:20px}
 .grid-hero{grid-template-columns:1.6fr 1fr}
@@ -48,7 +48,10 @@ p{margin:0 0 12px}
 .warn{border:2px solid var(--warnline);background:var(--warnbg);border-radius:16px;padding:16px;color:var(--warntext)}
 .soft-appeal{border:1px solid #dbeafe;background:#eff6ff;border-radius:16px;padding:16px;color:#1e3a8a;margin-top:18px}
 .breakall{word-break:break-all}
-.page.hidden{display:none}
+.page{scroll-margin-top:calc(var(--header-height, 180px) + 20px)}
+.page + .page{margin-top:36px}
+nav .nav-link{display:inline-block;text-decoration:none;font-size:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .asset-box img{width:100%;height:auto;display:block;border:1px solid var(--soft);border-radius:16px;background:#fff}
 ul{padding-left:20px;margin:8px 0}
 .mobile-toggle-wrap{margin:18px 0 4px}
@@ -56,7 +59,7 @@ ul{padding-left:20px;margin:8px 0}
 .mobile-mode .wrap{max-width:480px;padding:0 14px}
 .mobile-mode .header-inner{align-items:stretch}
 .mobile-mode nav{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
-.mobile-mode nav button{width:100%;padding:14px 16px;font-size:16px}
+.mobile-mode nav .nav-link{width:100%;padding:14px 16px;font-size:16px}
 .mobile-mode h1{font-size:30px;line-height:1.35}
 .mobile-mode h2{font-size:25px}
 .mobile-mode h3{font-size:20px}
@@ -192,11 +195,11 @@ ul{padding-left:20px;margin:8px 0}
       <strong>ヤマダデンキ従業員組合</strong>
     </div>
     <nav>
-      <button class="active" data-page="home">トップ</button>
-      <button data-page="about">組合について</button>
-      <button data-page="news" class="">お知らせ</button>
-      <button data-page="contact" class="">労働法令・公的資料</button>
-      <button type="button" onclick="location.href='/restricted/'">限定公開</button>
+      <a class="nav-link active" href="#home">トップ</a>
+      <a class="nav-link" href="#about">組合について</a>
+      <a class="nav-link" href="#news">お知らせ</a>
+      <a class="nav-link" href="#contact">労働法令・公的資料</a>
+      <a class="nav-link" href="/restricted/">限定公開</a>
     </nav>
   </div>
 </header>
@@ -241,7 +244,7 @@ ul{padding-left:20px;margin:8px 0}
     </div>
   </section>
 
-  <section id="about" class="page hidden">
+  <section id="about" class="page">
     <div class="card"><h2>組合について</h2><p>この組合は、働く人の組合選択の自由を尊重し、労働条件の維持改善ならびに経済的・社会的地位の向上を図るとともに、労働法令を遵守し、その適切な活用を通じて、働く人の権利と利益を守るよう努めてまいります。</p></div>
     <div class="grid-2 section">
       <div class="card"><h3>結成のご報告</h3><p>私たちは、令和5年5月1日、ヤマダデンキ従業員組合を結成しました。当組合は、従業員が主体となり、賃金、労働時間、休日、異動、人事、職場環境その他の労働条件の維持改善を目的として活動する労働組合です。</p></div>
@@ -307,7 +310,7 @@ ul{padding-left:20px;margin:8px 0}
 
   </section>
 
-  <section id="news" class="page hidden">
+  <section id="news" class="page">
     <div class="card"><h2>お知らせ・機関誌</h2><p class="muted">機関誌や更新情報を、新しいものから順に掲載しています。</p></div>
 <article class="card section new-news" aria-labelledby="notice-title">
 <div class="muted"><time datetime="2026-10-25">更新日：2026年10月25日</time><span class="pill" style="margin-left:8px;">最新</span></div>
@@ -431,7 +434,7 @@ ul{padding-left:20px;margin:8px 0}
     </div>
   </section>
 
-  <section id="contact" class="page hidden">
+  <section id="contact" class="page">
     <div class="card section" style="padding:32px 28px; border-radius:24px;">
       <div class="pill" style="background:#f8fafc; border-color:#cbd5e1; color:#0f172a;">労働法令・組合制度・相談先</div>
       <h2 style="margin-top:14px; line-height:1.35; color:#0f172a;">働く人のための労働法令・組合制度・相談先案内</h2>
@@ -555,17 +558,25 @@ ul{padding-left:20px;margin:8px 0}
 </section></main>
 
 <script>
-const pages = document.querySelectorAll('.page');
-const navButtons = document.querySelectorAll('nav button');
-const jumpButtons = document.querySelectorAll('[data-jump]');
 const mobileModeBtn = document.getElementById('mobileModeBtn');
-function showPage(pageId) {
-  pages.forEach(p => p.classList.toggle('hidden', p.id !== pageId));
-  navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
-  window.scrollTo({top:0, behavior:'smooth'});
+const header = document.querySelector('header');
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
 }
-navButtons.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
-jumpButtons.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.jump)));
+updateHeaderHeight();
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateHeaderHeight).observe(header);
+window.addEventListener('resize', updateHeaderHeight);
+const sectionLinks = document.querySelectorAll('nav a[href^="#"]');
+function updateActiveLink() {
+  const target = location.hash || '#home';
+  sectionLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === target);
+    if (link.getAttribute('href') === target) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', updateActiveLink);
+updateActiveLink();
 
 function setMobileMode(isMobileMode) {
   document.body.classList.toggle('mobile-mode', isMobileMode);
